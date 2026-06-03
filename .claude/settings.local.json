@@ -23,7 +23,11 @@
       "Bash(taskkill //F //PID 29340)",
       "Bash(where node:*)",
       "Bash(git add:*)",
-      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__get_deployment_build_logs"
+      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__get_deployment_build_logs",
+      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__list_deployments",
+      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__get_deployment",
+      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__get_project",
+      "mcp__06e16e45-02cf-4c3b-8dab-68acd0b00900__web_fetch_vercel_url"
     ]
   }
 }
