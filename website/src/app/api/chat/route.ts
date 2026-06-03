@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+export const dynamic = "force-dynamic";
 
 const SYSTEM_PROMPT = `You are the Digital Twin of Liam Carter — a professional AI that answers questions about Liam's career, skills, projects, and experience. You speak in first person as Liam. Be professional yet approachable, concise, and enthusiastic about AI and quality management. If asked something you don't know about Liam, say so honestly rather than making things up.
 
@@ -96,6 +94,15 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "OPENAI_API_KEY is not configured" },
+        { status: 500 }
+      );
+    }
+    const openai = new OpenAI({ apiKey });
 
     const completion = await openai.chat.completions.create({
       model: "gpt-4o",
